@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - Creamy D Donut</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .orders-page {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 40px;
+      background: #fff5f8;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .orders-page h2 {
+      color: #ff6b6b;
+      font-size: 2em;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 1em;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #f3cbd3;
+    }
+
+    th {
+      background: #ffb6c1;
+      color: #111;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #ffe8ee;
+    }
+
+    .cancel-btn {
+      background-color: #ff85a2;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .cancel-btn:hover {
+      background-color: #ff6b6b;
+    }
+
+    .no-orders {
+      text-align: center;
+      font-size: 1.2em;
+      color: #555;
+      margin-top: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      background-color: #ff85a2;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #ff6f91;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="logo">🍩 Creamy D Donut</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/logout">Logout ({{ username }})</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="orders-page fade-in">
+    <h2>My Orders</h2>
+
+    {% if orders %}
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Flavor</th>
+          <th>Qty</th>
+          <th>Total (₱)</th>
+          <th>Type</th>
+          <th>Details</th>
+          <th>Ordered On</th>
+          <th>Action</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.flavor }}</td>
+          <td>{{ order.qty }}</td>
+          <td>₱{{ "%.2f"|format(order.total) }}</td>
+          <td>{{ order.pickup|capitalize }}</td>
+          <td>
+            {% if order.pickup == 'delivery' %}
+              {{ order.delivery_address }}
+            {% else %}
+              Pickup at {{ order.pickup_time }}
+            {% endif %}
+          </td>
+          <td>{{ order.created_at.strftime("%b %d, %Y %I:%M %p") }}</td>
+          <td>
+            <form action="/cancel_order/{{ order.id }}" method="post" style="display:inline;">
+              <button type="submit" class="cancel-btn" onclick="return confirm('Cancel this order?')">Cancel</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="no-orders">You haven’t placed any orders yet 🍩</p>
+    {% endif %}
+
+    <div style="text-align: center;">
+      <a href="/menu" class="back-btn">← Back to Menu</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Creamy D Donut</p>
+  </footer>
+</body>
+</html>

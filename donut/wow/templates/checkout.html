@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Creamy D Donut</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script>
+    function toggleFields() {
+      const pickupType = document.getElementById("pickup").value;
+      document.getElementById("deliveryFields").style.display =
+        pickupType === "delivery" ? "block" : "none";
+      document.getElementById("pickupFields").style.display =
+        pickupType === "pickup" ? "block" : "none";
+    }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">💳 Checkout</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/cart">Cart</a></li>
+        <li><a href="/logout">Logout ({{ session['username'] }})</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="checkout-page fade-in">
+    <h2>Confirm Your Order</h2>
+
+    <form action="/checkout" method="POST" class="order-form">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="phone">Phone Number:</label>
+      <input type="text" id="phone" name="phone" required />
+
+      <label for="pickup">Pickup or Delivery:</label>
+      <select id="pickup" name="pickup" onchange="toggleFields()">
+        <option value="pickup">Pickup</option>
+        <option value="delivery">Delivery</option>
+      </select>
+
+      <div id="pickupFields" style="display:block;">
+        <label for="pickup_time">Pickup Time:</label>
+        <input type="time" id="pickup_time" name="pickup_time" />
+      </div>
+
+      <div id="deliveryFields" style="display:none;">
+        <label for="delivery_address">Delivery Address:</label>
+        <textarea id="delivery_address" name="delivery_address" rows="3"></textarea>
+      </div>
+
+      <h3>Order Summary:</h3>
+      <ul>
+        {% for item in cart_items %}
+          <li>{{ item.qty }}x {{ item.flavor }} — ₱{{ "%.2f"|format(item.price * item.qty) }}</li>
+        {% endfor %}
+      </ul>
+      <p><strong>Total: ₱{{ "%.2f"|format(total) }}</strong></p>
+
+      <button type="submit" class="btn">Place Order</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Creamy D Donut. All rights reserved.</p>
+  </footer>
+</body>
+</html>

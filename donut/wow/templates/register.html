@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Creamy D Donut</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">🍩 Creamy D Donut</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="order-page fade-in">
+    <h2>Create Your Account</h2>
+    <p>Join our donut family and enjoy exclusive treats 🎉</p>
+
+    <form action="/register" method="post" class="order-form">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit" class="btn">Register</button>
+
+      <p>Already have an account? <a href="/login" style="color:#ff6b6b;">Login here</a></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Creamy D Donut</p>
+  </footer>
+</body>
+</html>
